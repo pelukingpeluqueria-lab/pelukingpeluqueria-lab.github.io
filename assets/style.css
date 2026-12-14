@@ -592,7 +592,8 @@ h1 em, h2 em {
   transform: rotate(1.5deg);
 }
 .salon-destacado img {
-  width: min(190px, 58%);
+  width: min(210px, 58%);
+  height: auto;
   margin-bottom: 0.9rem;
 }
 .salon-destacado p {
