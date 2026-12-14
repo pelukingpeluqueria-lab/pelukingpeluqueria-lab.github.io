@@ -69,6 +69,19 @@ cada `<article class="tarjeta">` en la sección `#servicios`.
   un resplandor cálido, confeti flotante y el isotipo en grande como marca de agua.
 - Todo respeta `prefers-reduced-motion`: con esa preferencia activada no se mueve nada.
 
+## Preloader
+
+Al abrir la web aparece una pantalla completa en crema con confeti:
+
+- El **isotipo flota y se balancea** en el centro.
+- Una **barra de degradado de marca** se llena mientras unas **tijeras SVG** la van cortando.
+- Debajo, frases en manuscrita que rotan: *"Cortando el flequillo"*, *"Peinando las melenas"*,
+  *"Haciendo trenzas"*, *"¡Casi listo!"*.
+
+Se queda un mínimo de **1,4 s** y tiene un tope de **3,2 s** por si algún recurso tarda; sale
+deslizándose hacia arriba. Con `prefers-reduced-motion` desaparece al instante y sin JavaScript
+una animación CSS lo oculta sola a los 3,4 s.
+
 ## Menú móvil
 
 Ocupa la pantalla completa bajo la cabecera, con fondo crema degradado y confeti de marca:
