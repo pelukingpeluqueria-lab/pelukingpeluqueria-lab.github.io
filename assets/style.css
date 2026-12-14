@@ -289,28 +289,77 @@ h1 em, h2 em {
   position: relative;
   display: inline-flex;
   align-items: center;
+}
+
+.brand-badge {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  border-radius: 14px;
-  padding: 2px;
+  box-shadow:
+    0 14px 26px -16px rgba(241, 136, 30, 0.95),
+    inset 0 0 0 2px rgba(241, 136, 30, 0.22);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
-.brand img {
-  height: 62px;
-  width: auto;
-  filter: drop-shadow(0 8px 16px rgba(241, 136, 30, 0.22));
-  transition: transform 0.3s var(--ease), filter 0.3s var(--ease);
+.brand-badge img {
+  width: 40px;
+  height: auto;
+  animation: balanceo 7s ease-in-out infinite;
+  transform-origin: 50% 62%;
 }
-.brand:hover img {
-  transform: scale(1.03) rotate(-1.2deg);
-  filter: drop-shadow(0 10px 20px rgba(241, 136, 30, 0.32));
-}
-.brand-brillo {
+
+/* chispas que parpadean alrededor del isotipo */
+.brand::before,
+.brand::after {
+  content: "";
   position: absolute;
-  inset: -30%;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--naranja), var(--frambuesa));
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  animation: parpadea 3.6s ease-in-out infinite;
+}
+.brand::before { top: -3px; right: -7px; }
+.brand::after {
+  bottom: -3px;
+  left: -7px;
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(135deg, var(--teal), var(--azul));
+  animation-delay: -1.8s;
+}
+
+@keyframes balanceo {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-2px); }
+}
+@keyframes parpadea {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+.brand:hover .brand-badge {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    0 20px 32px -16px rgba(241, 136, 30, 1),
+    inset 0 0 0 2px rgba(241, 136, 30, 0.4);
+}
+
+/* destello que recorre el badge */
+.brand-badge::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
   background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%);
   transform: translateX(-170%);
   pointer-events: none;
 }
-.brand:hover .brand-brillo { animation: destello 0.9s var(--ease); }
+.brand:hover .brand-badge::after { animation: destello 0.9s var(--ease); }
 @keyframes destello {
   to { transform: translateX(170%); }
 }
@@ -881,6 +930,48 @@ h1 em, h2 em {
   background: linear-gradient(90deg, var(--naranja), var(--oliva), var(--teal), var(--azul), var(--frambuesa));
 }
 
+/* borde de nubes entre la sección de contacto y el pie */
+.foot-onda {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 26px 0, var(--crema-2) 26px, rgba(255, 241, 226, 0) 26.5px);
+  background-size: 52px 26px;
+  background-repeat: repeat-x;
+}
+
+/* confeti flotante del pie */
+.foot-confeti {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.foot-confeti i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  opacity: 0.55;
+  animation: flotaConfeti 11s ease-in-out infinite alternate;
+}
+.foot-confeti i:nth-child(1) { left: 10%; top: 26%; background: var(--naranja); }
+.foot-confeti i:nth-child(2) { left: 26%; top: 68%; background: var(--teal); width: 7px; height: 7px; border-radius: 50%; animation-delay: -3s; }
+.foot-confeti i:nth-child(3) { left: 44%; top: 18%; background: var(--frambuesa); animation-delay: -6s; }
+.foot-confeti i:nth-child(4) { left: 61%; top: 74%; background: var(--azul); width: 11px; height: 11px; animation-delay: -2s; }
+.foot-confeti i:nth-child(5) { left: 79%; top: 34%; background: var(--naranja); border-radius: 50%; animation-delay: -8s; }
+.foot-confeti i:nth-child(6) { left: 90%; top: 62%; background: var(--teal); width: 7px; height: 7px; animation-delay: -5s; }
+
+@keyframes flotaConfeti {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-18px) rotate(150deg); }
+}
+
 .foot-glow {
   position: absolute;
   width: 460px;
@@ -1035,7 +1126,10 @@ h1 em, h2 em {
 
 @media (max-width: 720px) {
   .head-inner { height: 74px; }
-  .brand img { height: 46px; }
+  .brand-badge { width: 54px; height: 54px; }
+  .brand-badge img { width: 32px; }
+  .brand::before { width: 11px; height: 11px; top: -4px; right: -5px; }
+  .brand::after { width: 8px; height: 8px; bottom: -4px; left: -5px; }
   .aura { display: none; }
   .site-head { background: rgba(255, 248, 240, 0.92); }
   .head-line { height: 2px; }
@@ -1090,7 +1184,8 @@ h1 em, h2 em {
   .foot-iso { width: 62%; right: -14%; bottom: -8%; opacity: 0.09; }
   .foot-badge img { height: 52px; }
   .foot-base { justify-content: center; text-align: center; }
-  body { padding-bottom: 4.5rem; }
+  /* deja aire para el botón flotante sin abrir una franja clara bajo el pie */
+  .site-foot { padding-bottom: 5.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
