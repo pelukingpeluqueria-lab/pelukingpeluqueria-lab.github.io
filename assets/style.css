@@ -291,13 +291,41 @@ h1 em, h2 em {
   align-items: center;
 }
 
+/* ---------- escritorio: logo completo con tipografía ---------- */
+.brand-logo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.logo-escritorio {
+  display: block;
+  height: 60px;
+  width: auto;
+  filter: drop-shadow(0 8px 16px rgba(241, 136, 30, 0.22));
+  transition: transform 0.3s var(--ease), filter 0.3s var(--ease);
+}
+.brand:hover .logo-escritorio {
+  transform: scale(1.02) rotate(-0.8deg);
+  filter: drop-shadow(0 10px 20px rgba(241, 136, 30, 0.32));
+}
+.brand-destello {
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%);
+  transform: translateX(-170%);
+  pointer-events: none;
+}
+.brand:hover .brand-destello { animation: destello 0.9s var(--ease); }
+
+/* ---------- móvil: isotipo en badge (oculto en escritorio) ---------- */
 .brand-badge {
   position: relative;
+  display: none;
   width: 72px;
   height: 72px;
   border-radius: 50%;
   background: #fff;
-  display: grid;
   place-items: center;
   overflow: hidden;
   box-shadow:
@@ -329,10 +357,11 @@ h1 em, h2 em {
   }
 }
 
-/* chispas que parpadean alrededor del isotipo */
+/* chispas que parpadean alrededor del isotipo (solo móvil) */
 .brand::before,
 .brand::after {
   content: "";
+  display: none;
   position: absolute;
   width: 17px;
   height: 17px;
@@ -1151,10 +1180,11 @@ h1 em, h2 em {
 
 @media (max-width: 720px) {
   .head-inner { height: 78px; }
-  .brand-badge { width: 58px; height: 58px; }
+  .brand-logo { display: none; }
+  .brand-badge { display: grid; width: 58px; height: 58px; }
   .brand-badge img { width: 34px; }
-  .brand::before { width: 12px; height: 12px; top: -5px; right: -7px; }
-  .brand::after { width: 9px; height: 9px; bottom: -5px; left: -7px; }
+  .brand::before,
+  .brand::after { display: block; }
   .aura { display: none; }
   .site-head { background: rgba(255, 248, 240, 0.92); }
   .head-line { height: 2px; }
