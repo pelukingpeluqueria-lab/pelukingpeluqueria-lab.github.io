@@ -18,25 +18,37 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* menú móvil */
-  var setOpen = function (open) {
+  var setOpen = function (open, devolverFoco) {
     if (!nav || !toggle) return;
     nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-abierto", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    if (open) {
+      nav.focus({ preventScroll: true });
+    } else if (devolverFoco) {
+      toggle.focus({ preventScroll: true });
+    }
   };
 
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       setOpen(!nav.classList.contains("is-open"));
     });
+
+    /* cierra al pulsar cualquier enlace (aunque el clic caiga en el punto o la flecha) */
     nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") setOpen(false);
+      if (e.target.closest("a")) setOpen(false);
     });
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        setOpen(false, true);
+      }
     });
+
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 720) setOpen(false);
+      if (window.innerWidth > 720 && nav.classList.contains("is-open")) setOpen(false);
     });
   }
 
