@@ -1223,6 +1223,109 @@ h1 em, h2 em {
 }
 .fab svg { width: 28px; height: 28px; fill: currentColor; }
 
+/* ---------- preloader ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background-color: var(--crema);
+  background-image:
+    radial-gradient(circle, rgba(241, 136, 30, 0.18) 6px, transparent 7px),
+    radial-gradient(circle, rgba(58, 147, 169, 0.16) 4px, transparent 5px),
+    radial-gradient(circle, rgba(168, 69, 95, 0.14) 3px, transparent 4px),
+    radial-gradient(circle, rgba(43, 127, 176, 0.13) 5px, transparent 6px);
+  background-size: 190px 190px, 240px 240px, 300px 300px, 340px 340px;
+  background-position: 20px 30px, 120px 70px, 60px 160px, 200px 40px;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.35s ease;
+  animation: preloaderAuto 0.4s ease 3.4s forwards;
+}
+.preloader--fuera { transform: translateY(-104%); }
+
+/* si el JS no corre, se va sola pasados unos segundos */
+@keyframes preloaderAuto {
+  to { opacity: 0; visibility: hidden; }
+}
+
+.preloader__caja { display: grid; justify-items: center; text-align: center; }
+
+.preloader__iso {
+  width: clamp(120px, 26vw, 172px);
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(241, 136, 30, 0.28));
+  animation: preloaderIso 2.6s ease-in-out infinite;
+}
+@keyframes preloaderIso {
+  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+  50% { transform: translateY(-10px) rotate(4deg) scale(1.04); }
+}
+
+.preloader__barra {
+  position: relative;
+  width: min(260px, 72vw);
+  height: 18px;
+  margin-top: 1.8rem;
+  border-radius: 999px;
+  background: rgba(46, 35, 56, 0.08);
+  box-shadow: inset 0 2px 4px rgba(46, 35, 56, 0.12);
+}
+.preloader__faena {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--naranja), var(--oliva), var(--teal), var(--azul), var(--frambuesa));
+  animation: preloaderLlena 1.8s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes preloaderLlena {
+  0% { width: 4%; }
+  75%, 100% { width: 100%; }
+}
+.preloader__tijeras {
+  position: absolute;
+  right: -27px;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  color: var(--tinta);
+  transform: translateY(-50%) rotate(-6deg);
+  filter: drop-shadow(0 4px 6px rgba(46, 35, 56, 0.18));
+}
+
+.preloader__frases {
+  position: relative;
+  width: min(320px, 82vw);
+  height: 1.5em;
+  margin-top: 1.6rem;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+.preloader__frases span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: preloaderFrase 4.8s ease infinite;
+}
+.preloader__frases span:nth-child(1) { animation-delay: 0s; }
+.preloader__frases span:nth-child(2) { animation-delay: 1.2s; }
+.preloader__frases span:nth-child(3) { animation-delay: 2.4s; }
+.preloader__frases span:nth-child(4) { animation-delay: 3.6s; }
+
+@keyframes preloaderFrase {
+  0%, 3% { opacity: 0; transform: translateY(10px); }
+  8%, 21% { opacity: 1; transform: none; }
+  26%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+
 /* ---------- entrada ---------- */
 @keyframes menuAparece {
   from { opacity: 0; transform: translateY(-14px); }

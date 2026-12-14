@@ -9,6 +9,39 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
+  /* preloader: mínimo agradable, máximo por seguridad, y fuera con menos movimiento */
+  var pre = document.getElementById("preloader");
+  if (pre) {
+    var salePre = false;
+    var menosMovimiento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reloj = function () {
+      return (window.performance && performance.now) ? performance.now() : Date.now();
+    };
+    var inicioPre = reloj();
+
+    var quitarPre = function () {
+      if (salePre) return;
+      salePre = true;
+      pre.classList.add("preloader--fuera");
+      var fin = function () {
+        if (pre && pre.parentNode) pre.parentNode.removeChild(pre);
+      };
+      pre.addEventListener("transitionend", fin, { once: true });
+      setTimeout(fin, 900);
+    };
+
+    if (menosMovimiento) {
+      quitarPre();
+    } else {
+      var cerrarPre = function () {
+        setTimeout(quitarPre, Math.max(0, 1400 - (reloj() - inicioPre)));
+      };
+      if (document.readyState === "complete") cerrarPre();
+      else window.addEventListener("load", cerrarPre);
+      setTimeout(quitarPre, 3200);
+    }
+  }
+
   /* cabecera sólida al hacer scroll */
   var onScroll = function () {
     if (!head) return;
