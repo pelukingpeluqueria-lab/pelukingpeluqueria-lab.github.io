@@ -1,4 +1,4 @@
-# Peluking — web
+# Peluking · web
 
 Sitio publicado con GitHub Pages en **https://pelukingpeluqueria-lab.github.io**
 
@@ -6,23 +6,64 @@ Sitio publicado con GitHub Pages en **https://pelukingpeluqueria-lab.github.io**
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `index.html` | La página completa (textos y estructura) |
-| `assets/style.css` | Colores, tipografía y maquetación |
-| `assets/app.js` | Menú móvil, cabecera al hacer scroll y animaciones de entrada |
-| `favicon.svg` | Icono de la pestaña del navegador |
-| `404.html` | Página que aparece si alguien entra a una URL que no existe |
+| `index.html` | La página completa: hero, servicios, la visita, el salón, primera visita y contacto |
+| `assets/style.css` | Colores de marca, tipografías, tarjetas y animaciones |
+| `assets/app.js` | Menú móvil, cabecera al hacer scroll y revelado de secciones |
+| `assets/logo-peluking.svg` | Logo completo en color (con "Peluquería Infantil"), para el pie |
+| `assets/logo-marca.svg` | Logo sin el subtítulo, para la cabecera (se lee mejor en pequeño) |
+| `assets/isotipo.svg` | Solo el símbolo de la corona; también es el favicon |
+| `assets/img/ilustracion-salon.jpg` | Ilustración del hero (recortada del flyer original) |
+| `assets/img/og-peluking.jpg` | Imagen que aparece al compartir el enlace en WhatsApp o redes |
+| `404.html` | Página de error con la marca |
 
-## Datos provisionales
+## Colores
 
-Ahora mismo la web usa datos de ejemplo. Para cambiarlos, edita `index.html` y busca:
+Tomados del cartel original:
 
-- `+34 600 123 456` → teléfono real
-- `34600123456` → WhatsApp real (formato internacional, sin `+` ni espacios)
-- `C/ Mayor 12, bajo` → dirección real
-- `@peluking` → Instagram real
+- Naranja `#F1881E`
+- Ocre `#A9A263`
+- Teal `#3A93A9`
+- Azul `#2B7FB0`
+- Frambuesa `#A8455F`
+- Crema de fondo `#FFF8F0`
 
-Los precios de los servicios están en la sección **Servicios** (`Desde 20 €`, etc.).
+## Tipografías
+
+El sitio pide primero **Arial Rounded MT Bold** y **KG Miss Kindergarten**, y si no están
+instaladas usa **Baloo 2** y **Gochi Hand** (Google Fonts) como reemplazo.
+
+Para que *todos* los visitantes vean las originales hay que servirlas como webfont:
+
+1. Deja los archivos en `assets/fonts/`, por ejemplo:
+   - `assets/fonts/KGMissKindergarten.woff2`
+   - `assets/fonts/ArialRoundedMTBold.woff2`
+2. En `assets/style.css`, añade el `src: url(...)` dentro de los `@font-face`
+   que ya están al principio del archivo.
+
+> Ojo con la licencia: KG Miss Kindergarten es gratis para uso personal (uso comercial requiere
+> licencia de Kimberly Geswein) y Arial Rounded MT Bold es de Monotype. Si no hay licencia web,
+> conviene quedarse con los reemplazos.
+
+## Datos que hay que revisar
+
+Ahora mismo la web dice:
+
+- Dirección: **Francisco de Toledo 5630**
+- WhatsApp: **+56 9 4851 9970** (`56948519970` en los enlaces `wa.me`)
+- Instagram y TikTok: **@Peluking24**
+- Horario: "con cita previa" (sin días ni horas concretas)
+- Precios: no se muestran; se invita a preguntar por WhatsApp
+
+Todo eso se cambia en `index.html`. Los precios, si se quieren mostrar, irían dentro de
+cada `<article class="tarjeta">` en la sección `#servicios`.
 
 ## Cómo se publica
 
-Es un sitio estático puro: no hay que compilar nada. Cualquier cambio que se suba a la rama `main` aparece en la web en 1–2 minutos.
+Es un sitio estático: no hay que compilar nada. Cualquier cambio subido a la rama `main`
+aparece en la web en 1–2 minutos.
+
+```bash
+git add -A
+git commit -m "lo que cambies"
+git push
+```
