@@ -59,13 +59,15 @@ cada `<article class="tarjeta">` en la sección `#servicios`.
 
 ## Efectos de la cabecera y el pie
 
-- La cabecera lleva un lavado de color (naranja → crema → teal), tres "auras" difuminadas que
-  se mueven lento, confeti de puntos, una línea de degradado animada en el borde inferior y un
-  destello que recorre el logo y el botón al pasar el ratón.
+- La cabecera muestra **solo el isotipo**, dentro de un badge circular blanco con anillo y halo que
+  pulsa, el símbolo se balancea y dos estrellas parpadean a sus lados. Al pasar el ratón el badge
+  salta y se lleva un destello.
+- La barra lleva además un lavado de color (naranja → crema → teal), tres "auras" difuminadas que
+  se mueven lento, confeti de puntos y una línea de degradado animada en el borde inferior.
 - En móvil las auras se desactivan (rendimiento) y el menú desplegable muestra el isotipo
   como marca de agua.
-- El pie es oscuro con degradados de marca, un resplandor cálido, el isotipo en grande como
-  marca de agua y la firma con la tipografía manuscrita.
+- El pie tiene un **borde de nubes** que lo separa de la sección anterior, degradados de marca,
+  un resplandor cálido, confeti flotante y el isotipo en grande como marca de agua.
 - Todo respeta `prefers-reduced-motion`: con esa preferencia activada no se mueve nada.
 
 ## Cómo se publica
