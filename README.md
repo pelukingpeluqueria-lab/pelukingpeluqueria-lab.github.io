@@ -69,6 +69,18 @@ cada `<article class="tarjeta">` en la sección `#servicios`.
   un resplandor cálido, confeti flotante y el isotipo en grande como marca de agua.
 - Todo respeta `prefers-reduced-motion`: con esa preferencia activada no se mueve nada.
 
+## Menú móvil
+
+Ocupa la pantalla completa bajo la cabecera, con fondo crema degradado y confeti de marca:
+
+- Las cuatro secciones van como **tarjetas blancas** con punto de color, flecha y sombra dura;
+  entran escalonadas con un pequeño rebote.
+- En el centro aparece el lema *"Un día diferente, lleno de risas y sonrisas"* y el isotipo
+  como marca de agua.
+- Cierra con el **CTA de WhatsApp** y el teléfono.
+- Bloquea el scroll del fondo, oculta el botón flotante mientras está abierto, se cierra al
+  tocar cualquier enlace y con `Escape` (devolviendo el foco al botón del menú).
+
 ## Crédito del estudio
 
 La línea inferior del pie enlaza a **https://edgarfdesign.github.io/** con el isologo de
