@@ -1165,12 +1165,13 @@ h1 em, h2 em {
   transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease),
     transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.foot-credito img {
+.foot-credito-marca {
+  width: 26px;
   height: 30px;
-  width: auto;
-  display: block;
+  flex: none;
+  fill: currentColor;
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
-  transition: transform 0.3s var(--ease);
+  transition: transform 0.3s var(--ease), fill 0.25s var(--ease);
 }
 .foot-credito strong { color: #ffd9a8; font-weight: 800; }
 .foot-credito:hover {
@@ -1179,7 +1180,10 @@ h1 em, h2 em {
   transform: translateY(-2px);
   box-shadow: 0 12px 22px -14px rgba(241, 136, 30, 0.9);
 }
-.foot-credito:hover img { transform: scale(1.08) rotate(-4deg); }
+.foot-credito:hover .foot-credito-marca {
+  fill: #ffd9a8;
+  transform: scale(1.08) rotate(-4deg);
+}
 
 /* ---------- botón flotante ---------- */
 .fab {
