@@ -62,4 +62,10 @@
   );
 
   items.forEach(function (el) { io.observe(el); });
+
+  /* Red de seguridad: si algo falla (o el navegador no dispara el observer),
+     el contenido no se queda nunca oculto. */
+  window.setTimeout(function () {
+    items.forEach(function (el) { el.classList.add("is-visible"); });
+  }, 5000);
 })();
