@@ -3,18 +3,22 @@
    Paleta oficial: naranja, ocre, teal, azul y frambuesa.
    ========================================================== */
 
-/* --- Tipografías de marca ---
-   Si están instaladas en el equipo se usan directamente.
-   Cuando tengas los archivos (KG Miss Kindergarten / Arial Rounded MT Bold),
-   se añaden en assets/fonts/ y se agregan aquí con url(). */
+/* --- Tipografías de marca servidas desde el propio sitio --- */
 @font-face {
   font-family: "Peluking Hand";
-  src: local("KG Miss Kindergarten"), local("KGMissKindergarten"), local("KG Miss Kindergarten Regular");
+  src: url("fonts/kg-miss-kindergarten.woff2") format("woff2"),
+       local("KG Miss Kindergarten"),
+       local("KGMissKindergarten");
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Peluking Round";
-  src: local("Arial Rounded MT Bold"), local("ArialRoundedMTBold"), local("Arial Rounded MT");
+  src: url("fonts/arial-rounded-mt-bold.woff2") format("woff2"),
+       local("Arial Rounded MT Bold"),
+       local("ArialRoundedMTBold");
+  font-weight: 400 900;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -41,8 +45,8 @@
   --oliva: #a9a263;
   --oliva-suave: #f0efd9;
 
-  --display: "Peluking Round", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
-  --hand: "Peluking Hand", "Gochi Hand", "Comic Sans MS", cursive;
+  --display: "Peluking Round", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --hand: "Peluking Hand", "KG Miss Kindergarten", "Comic Sans MS", cursive;
   --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --r-sm: 14px;

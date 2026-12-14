@@ -29,20 +29,18 @@ Tomados del cartel original:
 
 ## Tipografías
 
-El sitio pide primero **Arial Rounded MT Bold** y **KG Miss Kindergarten**, y si no están
-instaladas usa **Baloo 2** y **Gochi Hand** (Google Fonts) como reemplazo.
+Se sirven desde el propio sitio en `assets/fonts/` (formato `woff2`, ~22 KB y ~18 KB):
 
-Para que *todos* los visitantes vean las originales hay que servirlas como webfont:
+- `arial-rounded-mt-bold.woff2` → familia CSS `Peluking Round` (títulos y botones)
+- `kg-miss-kindergarten.woff2` → familia CSS `Peluking Hand` (palabras sueltas: "trenzas",
+  "¡Hola!", el lema del pie)
 
-1. Deja los archivos en `assets/fonts/`, por ejemplo:
-   - `assets/fonts/KGMissKindergarten.woff2`
-   - `assets/fonts/ArialRoundedMTBold.woff2`
-2. En `assets/style.css`, añade el `src: url(...)` dentro de los `@font-face`
-   que ya están al principio del archivo.
+Van con `preload` y `font-display: swap`, y los `@font-face` están al principio de
+`assets/style.css`. El cuerpo de texto sigue usando **Nunito** de Google Fonts.
 
-> Ojo con la licencia: KG Miss Kindergarten es gratis para uso personal (uso comercial requiere
-> licencia de Kimberly Geswein) y Arial Rounded MT Bold es de Monotype. Si no hay licencia web,
-> conviene quedarse con los reemplazos.
+> Nota de licencias: KG Miss Kindergarten es gratis para uso personal; para uso comercial
+> Kimberly Geswein pide un pago único de US$ 5. Arial Rounded MT Bold es de Monotype.
+> Si prefieres una alternativa libre, **Varela Round** (OFL) es casi idéntica a Arial Rounded.
 
 ## Datos que hay que revisar
 
