@@ -22,6 +22,10 @@
     var quitarPre = function () {
       if (salePre) return;
       salePre = true;
+      if (menosMovimiento) {
+        if (pre.parentNode) pre.parentNode.removeChild(pre);
+        return;
+      }
       pre.classList.add("preloader--fuera");
       var fin = function () {
         if (pre && pre.parentNode) pre.parentNode.removeChild(pre);
