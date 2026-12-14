@@ -59,9 +59,10 @@ cada `<article class="tarjeta">` en la sección `#servicios`.
 
 ## Efectos de la cabecera y el pie
 
-- La cabecera muestra **solo el isotipo**, dentro de un badge circular blanco con anillo y halo que
-  pulsa, el símbolo se balancea y dos estrellas parpadean a sus lados. Al pasar el ratón el badge
-  salta y se lleva un destello.
+- El logo es **responsivo**: en escritorio se ve el logo completo (isotipo + "Peluking ·
+  Peluquería Infantil", `assets/logo-marca.svg`) con sombra cálida y destello al pasar el ratón;
+  en móvil (≤ 720 px) se cambia por **solo el isotipo** dentro de un badge circular blanco con
+  anillo y halo que pulsa, el símbolo se balancea y dos estrellas parpadean a sus lados.
 - La barra lleva además un lavado de color (naranja → crema → teal), tres "auras" difuminadas que
   se mueven lento, confeti de puntos y una línea de degradado animada en el borde inferior.
 - En móvil las auras se desactivan (rendimiento) y el menú desplegable muestra el isotipo
