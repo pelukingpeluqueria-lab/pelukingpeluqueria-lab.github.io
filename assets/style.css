@@ -1144,11 +1144,42 @@ h1 em, h2 em {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
   font-size: 0.82rem;
   color: #b9a8c1;
 }
+
+/* crédito del estudio, con su logo */
+.foot-credito {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.28rem 0.85rem 0.28rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #f7eef6;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease),
+    transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.foot-credito img {
+  height: 26px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+  transition: transform 0.3s var(--ease);
+}
+.foot-credito strong { color: #ffd9a8; font-weight: 800; }
+.foot-credito:hover {
+  border-color: var(--naranja);
+  background: rgba(241, 136, 30, 0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -14px rgba(241, 136, 30, 0.9);
+}
+.foot-credito:hover img { transform: scale(1.08) rotate(-4deg); }
 
 /* ---------- botón flotante ---------- */
 .fab {
