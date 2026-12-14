@@ -1166,7 +1166,7 @@ h1 em, h2 em {
     transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 .foot-credito img {
-  height: 26px;
+  height: 30px;
   width: auto;
   display: block;
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
