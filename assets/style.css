@@ -21,6 +21,15 @@
   font-style: normal;
   font-display: swap;
 }
+/* Nunito variable: el rango de pesos es lo que hace que el eje wght se aplique
+   (si se declara un peso fijo, el navegador usa la instancia por defecto, 200). */
+@font-face {
+  font-family: "Peluking Text";
+  src: url("fonts/nunito-var.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --crema: #fff8f0;
@@ -47,7 +56,7 @@
 
   --display: "Peluking Round", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --hand: "Peluking Hand", "KG Miss Kindergarten", "Comic Sans MS", cursive;
-  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Peluking Text", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --r-sm: 14px;
   --r: 24px;
