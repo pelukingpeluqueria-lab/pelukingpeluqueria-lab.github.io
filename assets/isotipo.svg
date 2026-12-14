@@ -4,8 +4,8 @@
     <linearGradient id="isoGradOficial" gradientUnits="userSpaceOnUse" x1="0.00" y1="791.86" x2="724.67" y2="0.00">
       <stop offset="0%" stop-color="#F1881E" />
       <stop offset="30%" stop-color="#3A93A9" />
-      <stop offset="62%" stop-color="#2B7FB0" />
-      <stop offset="100%" stop-color="#A8455F" />
+      <stop offset="64%" stop-color="#3F9FC4" />
+      <stop offset="100%" stop-color="#BE5473" />
     </linearGradient>
   </defs>
   <path d="M558.54,432.84l-3.27,17.25-3.17-17.28c-3.11-17.08-11.52-32.3-23.69-42.87-11.98-10.31-27.1-15.97-42.54-15.97h-.36c-15.28,0-30.27,5.66-42.32,16-12.17,10.54-20.59,25.76-23.66,42.84l-3.11,17.38-3.31-17.35c-3.7-19.28,2.72-40.84,16.76-56.32,13.65-15.71,34.4-25.04,55.5-25.04h.85c21.17,0,41.96,9.33,55.6,25.04,13.94,15.45,20.36,37.05,16.72,56.32Z" />
