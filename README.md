@@ -57,6 +57,17 @@ Ahora mismo la web dice:
 Todo eso se cambia en `index.html`. Los precios, si se quieren mostrar, irían dentro de
 cada `<article class="tarjeta">` en la sección `#servicios`.
 
+## Efectos de la cabecera y el pie
+
+- La cabecera lleva un lavado de color (naranja → crema → teal), tres "auras" difuminadas que
+  se mueven lento, confeti de puntos, una línea de degradado animada en el borde inferior y un
+  destello que recorre el logo y el botón al pasar el ratón.
+- En móvil las auras se desactivan (rendimiento) y el menú desplegable muestra el isotipo
+  como marca de agua.
+- El pie es oscuro con degradados de marca, un resplandor cálido, el isotipo en grande como
+  marca de agua y la firma con la tipografía manuscrita.
+- Todo respeta `prefers-reduced-motion`: con esa preferencia activada no se mueve nada.
+
 ## Cómo se publica
 
 Es un sitio estático: no hay que compilar nada. Cualquier cambio subido a la rama `main`
