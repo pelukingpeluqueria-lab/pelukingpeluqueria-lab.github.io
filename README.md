@@ -69,6 +69,18 @@ cada `<article class="tarjeta">` en la sección `#servicios`.
   un resplandor cálido, confeti flotante y el isotipo en grande como marca de agua.
 - Todo respeta `prefers-reduced-motion`: con esa preferencia activada no se mueve nada.
 
+## Crédito del estudio
+
+La línea inferior del pie enlaza a **https://edgarfdesign.github.io/** con el isologo de
+Edgar F. Design incrustado como **SVG en línea** (no como `<img>`), con `fill: currentColor`:
+
+- hereda el color del texto del crédito (blanco cálido sobre el pie oscuro);
+- al pasar el ratón se tiñe de ámbar y gira un poco;
+- al ser vectorial se ve nítido a cualquier tamaño.
+
+La versión suelta del archivo está en `assets/img/edgarfdesign.svg`. Ojo: usada como `<img>`
+se pinta en negro, porque `currentColor` no tiene contexto fuera del documento.
+
 ## Cómo se publica
 
 Es un sitio estático: no hay que compilar nada. Cualquier cambio subido a la rama `main`
