@@ -245,10 +245,21 @@ h1 em, h2 em {
 .site-head.is-stuck {
   background:
     linear-gradient(100deg, rgba(241, 136, 30, 0.12) 0%, rgba(255, 248, 240, 0.86) 30%, rgba(255, 248, 240, 0.86) 64%, rgba(58, 147, 169, 0.14) 100%);
-  backdrop-filter: saturate(1.5) blur(14px);
-  -webkit-backdrop-filter: saturate(1.5) blur(14px);
   border-bottom-color: var(--borde);
   box-shadow: 0 22px 44px -34px rgba(46, 35, 56, 0.75);
+}
+
+/* El desenfoque va en una capa propia: si se aplica en .site-head, el navegador
+   lo convierte en el contenedor de los hijos con position:fixed y el menú móvil
+   se recorta al alto de la cabecera. */
+.site-head.is-stuck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  backdrop-filter: saturate(1.5) blur(14px);
+  -webkit-backdrop-filter: saturate(1.5) blur(14px);
 }
 
 /* auras de color detrás de la cabecera */
