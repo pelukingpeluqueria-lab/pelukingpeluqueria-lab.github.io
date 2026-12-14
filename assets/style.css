@@ -227,7 +227,7 @@ h1 em, h2 em {
   height: 82px;
 }
 
-.brand img { height: 54px; width: auto; }
+.brand img { height: 58px; width: auto; }
 
 .nav { display: flex; gap: 1.9rem; }
 .nav a {
@@ -391,10 +391,9 @@ h1 em, h2 em {
   background: var(--naranja);
   color: #fff;
   overflow: hidden;
-  padding: 0.65rem 0;
-  transform: rotate(-1.1deg);
-  margin: 0.6rem -1rem;
+  padding: 0.7rem 0;
   border-block: 3px solid #fff;
+  position: relative;
 }
 .marquesina-track {
   display: flex;
@@ -575,22 +574,33 @@ h1 em, h2 em {
 
 .salon-destacado {
   position: relative;
-  background: var(--crema-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(241, 136, 30, 0.16) 7px, transparent 8px),
+    radial-gradient(circle at 82% 18%, rgba(58, 147, 169, 0.18) 5px, transparent 6px),
+    radial-gradient(circle at 88% 78%, rgba(168, 69, 95, 0.16) 6px, transparent 7px),
+    radial-gradient(circle at 12% 84%, rgba(43, 127, 176, 0.14) 4px, transparent 5px),
+    var(--crema-2);
   border-radius: var(--r-lg);
-  padding: 2.4rem 2rem;
+  padding: 2.2rem 1.8rem;
   text-align: center;
-  border: 2px dashed #eddcc9;
+  border: 2px dashed #ecd8c2;
   transform: rotate(1.5deg);
 }
 .salon-destacado img {
-  width: min(220px, 60%);
-  margin: 0 auto 1.4rem;
+  width: min(190px, 58%);
+  margin-bottom: 0.9rem;
 }
 .salon-destacado p {
   font-family: var(--hand);
-  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   line-height: 1.25;
   color: var(--frambuesa);
+  margin: 0;
 }
 
 /* ---------- banda frambuesa ---------- */
